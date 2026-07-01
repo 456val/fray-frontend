@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FRAY — Cut Clean. Wear Loud.</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Space+Grotesk:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link rel= "stylesheet" href="css/style.css">
+</head>
+<body>
+
+<!-- MARQUEE -->
+<div class="marquee">
+  <div class="marquee-track">
+    <span>NEW DROP — STREET ARCHIVE 04</span><span>FREE SHIPPING OVER ₦50,000</span><span>CUT CLEAN. WEAR LOUD.</span>
+    <span>NEW DROP — STREET ARCHIVE 04</span><span>FREE SHIPPING OVER ₦50,000</span><span>CUT CLEAN. WEAR LOUD.</span>
+  </div>
+</div>
+
+<!-- NAV -->
+<nav class="nav">
+  <div class="logo">FRA<span>Y</span></div>
+  <div class="nav-right">
+    <span class="nav-link" onclick="document.getElementById('lookbook').scrollIntoView()">Shop</span>
+    <span class="nav-link" onclick="document.getElementById('social').scrollIntoView()">Feed</span>
+    <span class="nav-link" onclick="document.getElementById('referral').scrollIntoView()">Referrals</span>
+    <span class="owner-toggle" onclick="toggleDashboard(true)">Owner view →</span>
+    <button class="cart-btn" onclick="openDrawer()">Cart <span class="cart-count" id="cartCount">0</span></button>
+  </div>
+</nav>
+
+<!-- STOREFRONT -->
+<div id="storefront">
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-bg-shape"></div>
+    <div class="hero-content">
+      <span class="hero-eyebrow">ARCHIVE 04 — LAGOS / RAW EDGE</span>
+      <h1>WEAR<br>WHAT THEY<br><em>CAN'T IGNORE</em></h1>
+      <p class="hero-sub">Limited-run streetwear cut for the Lagos heat and built for everywhere else. Shop straight off the image — no extra clicks.</p>
+      <div class="hero-cta">
+        <button class="btn btn-primary" onclick="document.getElementById('lookbook').scrollIntoView()">Shop The Drop</button>
+        <button class="btn btn-outline" onclick="openWhatsApp('Hi FRAY, I have a question about the new drop.')">Chat With Us</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- LOOKBOOK -->
+  <section class="section" id="lookbook">
+    <div class="section-head">
+      <h2>The<br>Lookbook</h2>
+      <p class="section-tag">TAP ANY IMAGE — SIZE, STOCK & PRICE LOAD INSTANTLY. NO CATALOG DIGGING.</p>
+    </div>
+    <div class="lookbook" id="lookbookGrid"></div>
+  </section>
+
+  <!-- SOCIAL FEED -->
+  <section class="section" id="social" style="background:#fafaf8;">
+    <div class="section-head">
+      <h2>Off The<br>Feed</h2>
+      <p class="section-tag">INSTAGRAM + TIKTOK, PULLED IN AND DRESSED IN OUR OWN GRID. TAP A POST TO SHOP IT.</p>
+    </div>
+    <div class="social-strip" id="socialStrip"></div>
+  </section>
+
+  <!-- REFERRAL BANNER -->
+  <section class="referral-band" id="referral">
+    <span class="mono" style="color:var(--acid); letter-spacing:2px; font-size:12px;">FRAY FAM</span>
+    <h2>YOUR CODE<br>DROPS AFTER<br>CHECKOUT</h2>
+    <p>Every order earns you a personal referral code — revealed the second your payment clears. Share it, your friends save, you earn.</p>
+    <button class="btn btn-primary" style="background:var(--acid); color:var(--ink); border-color:var(--acid);" onclick="document.getElementById('lookbook').scrollIntoView()">Start Shopping</button>
+  </section>
+
+  <footer class="footer-note">
+    <b>FRAY</b> · Lagos, Nigeria. This is a working prototype — see notes below the page for what runs client‑side here vs. what needs a real backend before launch.
+  </footer>
+</div>
+
+<!-- PRODUCT MODAL -->
+<div class="overlay" id="productOverlay">
+  <div class="modal">
+    <button class="modal-close" onclick="closeProductModal()">×</button>
+    <div class="modal-img"><img id="modalImg" src="" alt=""></div>
+    <div class="modal-body">
+      <span class="mono" id="modalCategory">CATEGORY</span>
+      <h2 id="modalName">Product</h2>
+      <div class="modal-price" id="modalPrice">₦0</div>
+      <div style="font-size:12px; text-transform:uppercase; letter-spacing:1px; color:var(--gray); margin-bottom:10px;">Select size</div>
+      <div class="size-row" id="modalSizes"></div>
+      <div class="stock-note" id="modalStock"></div>
+      <button class="btn btn-primary" style="width:100%;" id="modalAddBtn" onclick="addToCartFromModal()">Add to Cart</button>
+    </div>
+  </div>
+</div>
+
+<!-- CART / CHECKOUT DRAWER (single flow) -->
+<div class="drawer-overlay" id="drawerOverlay" onclick="closeDrawer()"></div>
+<div class="drawer" id="cartDrawer">
+  <div class="drawer-head">
+    <h2>Cart & Checkout</h2>
+    <button class="modal-close" style="position:static;" onclick="closeDrawer()">×</button>
+  </div>
+  <div class="drawer-body" id="drawerBody">
+    <div id="cartItemsZone"></div>
+
+    <div class="checkout-step" id="checkoutFields">
+      <h3>01 — Your Details</h3>
+      <div class="field"><label>Full name</label><input type="text" id="custName" placeholder="Ada Obi"></div>
+      <div class="field"><label>Phone (WhatsApp)</label><input type="text" id="custPhone" placeholder="0803 000 0000"></div>
+      <div class="field"><label>Delivery address</label><input type="text" id="custAddress" placeholder="12 Bourdillon Rd, Ikoyi"></div>
+
+      <h3 style="margin-top:24px;">02 — Got a referral code?</h3>
+      <div class="referral-field">
+        <input type="text" id="referralInput" placeholder="e.g. FRAY-AB12">
+        <button onclick="applyReferral()">Apply</button>
+      </div>
+      <div class="referral-msg" id="referralMsg"></div>
+
+      <h3 style="margin-top:24px;">03 — Payment</h3>
+      <div class="pay-options">
+        <label class="pay-option active" onclick="selectPayment('card')">
+          <input type="radio" name="pay" checked>
+          <div><div class="label">Card</div><div class="desc">Visa / Mastercard — instant confirmation</div></div>
+        </label>
+        <div class="pay-detail" id="payDetail-card">
+          <div class="field"><label>Card number</label><input type="text" placeholder="4242 4242 4242 4242"></div>
+          <div style="display:flex; gap:10px;">
+            <div class="field" style="flex:1;"><label>Expiry</label><input type="text" placeholder="08/29"></div>
+            <div class="field" style="flex:1;"><label>CVV</label><input type="text" placeholder="123"></div>
+          </div>
+        </div>
+
+        <label class="pay-option" onclick="selectPayment('bank')">
+          <input type="radio" name="pay">
+          <div><div class="label">Bank Transfer</div><div class="desc">Auto-verified — no screenshot needed</div></div>
+        </label>
+        <div class="pay-detail" id="payDetail-bank">
+          Transfer the exact total to:<br>
+          <b>FRAY STUDIO LTD</b> · 0123456789 · GTBank<br>
+          Payment is confirmed automatically the moment it lands — no need to send proof.
+        </div>
+
+        <label class="pay-option" onclick="selectPayment('whatsapp')">
+          <input type="radio" name="pay">
+          <div><div class="label">WhatsApp-Assisted</div><div class="desc">Finish the order with us directly</div></div>
+        </label>
+        <div class="pay-detail" id="payDetail-whatsapp">
+          We'll open WhatsApp with your order pre-filled. Pay or ask questions there — it still lands in our dashboard like any other order.
+        </div>
+      </div>
+      <div class="encrypt-note">🔒 256-bit encrypted checkout. Card details never touch our servers.</div>
+    </div>
+  </div>
+
+  <div class="drawer-foot" id="drawerFoot">
+    <div class="total-row"><span>Subtotal</span><span id="sumSubtotal">₦0</span></div>
+    <div class="total-row" id="discountRow" style="display:none;"><span>Referral discount</span><span id="sumDiscount">-₦0</span></div>
+    <div class="total-row grand"><span>Total</span><span id="sumTotal">₦0</span></div>
+    <button class="place-order-btn" id="placeOrderBtn" onclick="placeOrder()" disabled>Place Order</button>
+  </div>
+</div>
+
+<!-- CONFIRMATION MODAL -->
+<div class="overlay" id="confirmOverlay">
+  <div class="modal" style="grid-template-columns:1fr; max-width:480px;">
+    <button class="modal-close" onclick="closeConfirm()">×</button>
+    <div class="confirm-screen">
+      <div class="confirm-check">✓</div>
+      <h2>Payment Confirmed</h2>
+      <div class="order-id mono" id="confirmOrderId">ORDER #FR-0000</div>
+      <p style="font-size:13px; color:var(--gray);">No screenshots needed — we got it instantly, and so did the FRAY team.</p>
+      <div class="referral-reveal">
+        <div style="font-size:11px; color:#ccc; letter-spacing:1px;">SHARE THIS, EARN EVERY TIME IT'S USED</div>
+        <div class="referral-code-big" id="confirmCode">FRAY-XXXX</div>
+        <div class="referral-stats">
+          <div><b id="statUses">0</b>times used</div>
+          <div><b id="statEarned">₦0</b>earned</div>
+        </div>
+      </div>
+      <button class="btn btn-primary" style="width:100%;" onclick="closeConfirm()">Keep Shopping</button>
+    </div>
+  </div>
+</div>
+
+<!-- WHATSAPP FAB -->
+<button class="wa-fab" onclick="openWhatsApp('Hi FRAY, I want to place an order.')" aria-label="Chat with us on WhatsApp">💬</button>
+
+<!-- TOAST ZONE -->
+<div class="toast-zone" id="toastZone"></div>
+
+<!-- OWNER DASHBOARD -->
+<div id="dashboard">
+  <div class="dash-head">
+    <h1>Owner Dashboard</h1>
+    <button class="dash-back" onclick="toggleDashboard(false)">← Back to Store</button>
+  </div>
+
+  <div class="stat-row" id="statRow"></div>
+
+  <div class="dash-tabs">
+    <button class="dash-tab active" data-tab="orders" onclick="switchDashTab('orders')">Orders</button>
+    <button class="dash-tab" data-tab="stock" onclick="switchDashTab('stock')">Stock</button>
+    <button class="dash-tab" data-tab="social" onclick="switchDashTab('social')">Social</button>
+    <button class="dash-tab" data-tab="referrals" onclick="switchDashTab('referrals')">Referrals</button>
+  </div>
+
+  <div class="dash-panel active" id="panel-orders">
+    <table>
+      <thead><tr><th>Order</th><th>Customer</th><th>Items</th><th>Total</th><th>Payment</th><th>Status</th><th></th></tr></thead>
+      <tbody id="ordersTableBody"></tbody>
+    </table>
+  </div>
+
+  <div class="dash-panel" id="panel-stock">
+    <div class="panel-head">
+      <span class="mono" style="color:#999; font-size:12px;">Manage products &amp; adjust stock</span>
+      <button class="admin-btn" onclick="openProductForm()">+ Add Product</button>
+    </div>
+    <table>
+      <thead><tr><th>Product</th><th>Category</th><th>Price</th><th>Profit/Unit</th><th>Size</th><th>Stock</th><th>Status</th><th></th></tr></thead>
+      <tbody id="stockTableBody"></tbody>
+    </table>
+  </div>
+
+  <div class="dash-panel" id="panel-social">
+    <div class="panel-head">
+      <span class="mono" style="color:#999; font-size:12px;">Link social posts to products</span>
+      <button class="admin-btn" onclick="openSocialForm()">+ Add Post</button>
+    </div>
+    <div class="social-admin-list" id="socialAdminList"></div>
+  </div>
+
+  <div class="dash-panel" id="panel-referrals">
+    <table>
+      <thead><tr><th>Code</th><th>Owner</th><th>Times Used</th><th>Earned</th></tr></thead>
+      <tbody id="referralsTableBody"></tbody>
+    </table>
+  </div>
+</div>
+
+<!-- ADMIN: ADD/EDIT PRODUCT -->
+<div class="admin-overlay" id="productFormOverlay">
+  <div class="admin-modal">
+    <button class="modal-close" onclick="closeProductForm()">×</button>
+    <h3 id="productFormTitle">Add Product</h3>
+    <input type="hidden" id="pfId">
+    <div class="admin-field">
+      <label>Product Name</label>
+      <input type="text" id="pfName" placeholder="e.g. Raw Edge Bomber">
+    </div>
+    <div class="admin-field">
+      <label>Category</label>
+      <input type="text" id="pfCategory" placeholder="e.g. Outerwear">
+    </div>
+    <div class="admin-field">
+      <label>Selling Price (₦)</label>
+      <input type="number" id="pfPrice" min="0" placeholder="e.g. 48000">
+    </div>
+    <div class="admin-field">
+      <label>Cost Price (₦) — what it cost you to make/stock this</label>
+      <input type="number" id="pfCost" min="0" placeholder="e.g. 26000">
+    </div>
+    <div class="admin-field">
+      <label>Image URL</label>
+      <input type="text" id="pfImg" placeholder="https://...">
+    </div>
+    <div class="admin-field">
+      <label>Stock per size</label>
+      <div class="admin-sizes">
+        <div><label>S</label><input type="number" id="pfStockS" min="0" value="0"></div>
+        <div><label>M</label><input type="number" id="pfStockM" min="0" value="0"></div>
+        <div><label>L</label><input type="number" id="pfStockL" min="0" value="0"></div>
+        <div><label>XL</label><input type="number" id="pfStockXL" min="0" value="0"></div>
+      </div>
+    </div>
+    <div class="admin-form-actions">
+      <button class="admin-btn" onclick="saveProduct()">Save Product</button>
+      <button class="admin-btn-ghost" onclick="closeProductForm()">Cancel</button>
+    </div>
+  </div>
+</div>
+
+<!-- ADMIN: ADD SOCIAL POST -->
+<div class="admin-overlay" id="socialFormOverlay">
+  <div class="admin-modal">
+    <button class="modal-close" onclick="closeSocialForm()">×</button>
+    <h3>Add Social Post</h3>
+    <div class="admin-field">
+      <label>Platform</label>
+      <select id="sfPlatform">
+        <option value="instagram">Instagram</option>
+        <option value="tiktok">TikTok</option>
+      </select>
+    </div>
+    <div class="admin-field">
+      <label>Image URL</label>
+      <input type="text" id="sfImg" placeholder="https://...">
+    </div>
+    <div class="admin-field">
+      <label>Link to Product</label>
+      <select id="sfProduct"></select>
+    </div>
+    <div class="admin-form-actions">
+      <button class="admin-btn" onclick="saveSocialPost()">Add Post</button>
+      <button class="admin-btn-ghost" onclick="closeSocialForm()">Cancel</button>
+    </div>
+  </div>
+</div>
+<script src="js/script.js"></script></body>
+</html>
